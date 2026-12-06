@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("api/books")
-@Tag(name="Books Records", description = "Operations for managing books information")
+@Tag(name="Books Record", description = "Operations for managing books information")
 public class BookController {
 
     private final BookService bookService;
