@@ -1,0 +1,44 @@
+name: ci-cd
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: war
+          path: target/*.war
+
+  deploy:
+    needs: build-test
+    runs-on: self-hosted
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: war
+          path: target
+
+      - name: Build image into minikube
+        run: |
+          & minikube -p minikube docker-env --shell powershell | Invoke-Expression
+          docker build -t library-api:${{ github.sha }} .
+
+      - name: Deploy
+        run: |
+          kubectl apply -f k8s/
+          kubectl set image deployment/library-api library-api=library-api:${{ github.sha }}
+          kubectl rollout status deployment/library-api --timeout=120s
