@@ -12,8 +12,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
-      - run: mvn -B verify
+          cache: gradle
+      - run: chmod +x gradlew
+      - run: ./gradlew build -x test
       - uses: actions/upload-artifact@v4
         with:
           name: war
@@ -34,8 +35,8 @@ jobs:
 
       - name: Build image into minikube
         run: |
-          & minikube -p minikube docker-env --shell powershell | Invoke-Expression
           docker build -t library-api:${{ github.sha }} .
+          minikube image load library-api:${{ github.sha }}
 
       - name: Deploy
         run: |
