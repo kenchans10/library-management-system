@@ -1,20 +1,50 @@
-deploy:
-  needs: build-test
-  runs-on: self-hosted
-  defaults:
-    run:
-      shell: powershell
-  steps:
-    - uses: actions/checkout@v4
-    - uses: actions/download-artifact@v4
-      with:
-        name: war
-        path: build/libs
+name: ci-cd
+on:
+  push:
+    branches: [main]
+jobs:
+  build-test:
+    runs-on: self-hosted
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
 
-    - name: Create .env
-      env:
-        ENV_FILE: ${{ secrets.ENV_FILE }}
-      run: $env:ENV_FILE | Set-Content .env
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
 
-    - name: Deploy with Docker Compose
-      run: docker compose -p library up -d --build
+      - name: Build WAR
+        run: ./gradlew clean bootWar
+
+      - name: Run tests with Gradle
+        run: ./gradlew test
+
+      - name: Upload WAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: war
+          path: build/libs/*.war
+  deploy:
+    needs: build-test
+    runs-on: self-hosted
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: war
+          path: build/libs
+
+      - name: Create .env
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: $env:ENV_FILE | Set-Content .env
+
+      - name: Deploy with Docker Compose
+        run: docker compose -p library up -d --build
