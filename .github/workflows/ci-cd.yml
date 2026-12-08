@@ -1,45 +1,20 @@
-name: ci-cd
-on:
-  push:
-    branches: [main]
+deploy:
+  needs: build-test
+  runs-on: self-hosted
+  defaults:
+    run:
+      shell: powershell
+  steps:
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v4
+      with:
+        name: war
+        path: build/libs
 
-jobs:
-  build-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: gradle
-      - run: chmod +x gradlew
-      - run: ./gradlew build -x test
-      - uses: actions/upload-artifact@v4
-        with:
-          name: war
-          path: build/libs/*.war
+    - name: Create .env
+      env:
+        ENV_FILE: ${{ secrets.ENV_FILE }}
+      run: $env:ENV_FILE | Set-Content .env
 
-  deploy:
-    needs: build-test
-    runs-on: self-hosted
-    defaults:
-      run:
-        shell: powershell
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: war
-          path: build/libs
-
-      - name: Build image into minikube
-        run: |
-          docker build -t library-api:${{ github.sha }} .
-          minikube image load library-api:${{ github.sha }}
-
-      - name: Deploy
-        run: |
-          kubectl apply -f k8s/
-          kubectl set image deployment/library-api library-api=library-api:${{ github.sha }}
-          kubectl rollout status deployment/library-api --timeout=120s
+    - name: Deploy with Docker Compose
+      run: docker compose -p library up -d --build
