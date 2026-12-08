@@ -66,3 +66,7 @@
 | return_date | date nullable  |                    |
 | status      | varchar        | BORROWED, RETURNED |
 
+# How to Start
+* .\gradlew clean bootWar
+* docker compose up --build -d
+* docker compose logs -f library-api
