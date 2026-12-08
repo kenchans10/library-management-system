@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: library_db
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d library_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  library-api:
+    build: .
+    image: library-api:latest
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: postgres:5432/library_db
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DUE_DATE_DAYS: ${DUE_DATE_DAYS}
+      SWAGGER_DOC_ENABLED: ${SWAGGER_DOC_ENABLED}
+      SWAGGER_UI_ENABLED: ${SWAGGER_UI_ENABLED}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
