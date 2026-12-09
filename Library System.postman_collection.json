@@ -1,0 +1,420 @@
+{
+  "info": {
+    "_postman_id": "527b73a7-5b3f-41a6-99fc-8a8d122620d4",
+    "name": "Library System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "5494007",
+    "_collection_link": "https://go.postman.co/collection/5494007-527b73a7-5b3f-41a6-99fc-8a8d122620d4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Create Book Record",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Seronoknya 500 Aktiviti\",\r\n    \"author\": \"Early Learner Publication Sdn Bhd.\",\r\n    \"isbn\": \"9789833258482\",\r\n    \"totalCopies\": \"5\",\r\n    \"availableCopies\": \"5\",\r\n    \"active\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/books",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Book Record",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Seronoknya 500 Aktiviti\",\r\n    \"author\": \"Early Learner Publication Sdn Bhd.\",\r\n    \"isbn\": \"978-983-3258-48-2\",\r\n    \"totalCopies\": \"5\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/books/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "books",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Book Record",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/books/29",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "books",
+                "29"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/books",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Book",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/books/search?title=Seronoknya 500 Aktiviti",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "books",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "isbn",
+                  "value": "978-983-3258-48-2",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "author",
+                  "value": "Early Learner Publication Sdn Bhd.",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "title",
+                  "value": "Seronoknya 500 Aktiviti"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/members",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/members/search?email=alif@example.com",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "members",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "alif@example.com"
+                },
+                {
+                  "key": "id",
+                  "value": "2",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Borrower",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Alif\",\r\n    \"email\": \"alif@example.com\",\r\n    \"active\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/members",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Borrower Details",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Alif\",\r\n    \"email\": \"alif@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/members/34",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "members",
+                "34"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Borrower",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/members/25",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "members",
+                "25"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "BorrowBook",
+      "item": [
+        {
+          "name": "Get Borrow Record By Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/borrow-records?status=BORROWED",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "borrow-records"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "BORROWED"
+                },
+                {
+                  "key": "status",
+                  "value": "RETURNED",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Borrow Record By Member Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/borrow-records/25",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "borrow-records",
+                "25"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrow Book",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/borrow-records?bookId=29&memberId=25",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "borrow-records"
+              ],
+              "query": [
+                {
+                  "key": "bookId",
+                  "value": "29",
+                  "type": "text"
+                },
+                {
+                  "key": "memberId",
+                  "value": "25",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Return Book",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/borrow-records/return?bookId=29&memberId=24",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "borrow-records",
+                "return"
+              ],
+              "query": [
+                {
+                  "key": "bookId",
+                  "value": "29"
+                },
+                {
+                  "key": "memberId",
+                  "value": "24"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Overdue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/borrow-records/overdue",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "borrow-records",
+                "overdue"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
